@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Задание — Панель ввода фамилий</title>
+<style>
+    body {
+        background-color: #111;
+        font-family: "Courier New", monospace;
+        color: #d4d4d4;
+        padding: 30px;
+    }
+
+    h1 {
+        color: #31ff99;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .panel {
+        border: 1px solid #2b444a;
+        background: rgba(255,255,255,0.03);
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 450px;
+        margin: auto;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #8fbdbc;
+    }
+
+    input[type=text] {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 12px;
+        background: #000;
+        border: 1px solid #233;
+        color: #31ff99;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        background: #31ff99;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #52ffb8;
+    }
+
+    .status {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 1.1em;
+    }
+
+    .ok { color: #31ff99; }
+    .no { color: #ff5555; }
+
+    .hint {
+        margin-top: 20px;
+        border: 1px dashed #31ff99;
+        padding: 12px;
+        color: #31ff99;
+        background: rgba(49,255,153,0.08);
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Проверка контактов</h1>
+
+<div class="panel">
+    <label>Введите первую фамилию:</label>
+    <input type="text" id="f1">
+
+    <label>Введите вторую фамилию:</label>
+    <input type="text" id="f2">
+
+    <button onclick="check()">Проверить</button>
+
+    <div id="status" class="status"></div>
+
+    <div id="hint" class="hint">
+        <strong>Подсказка:</strong><br>
+        Правда всегда прячется на свету. Ищите того, кто всегда рядом, но невидим сам. Его силуэт — ваш ключ.
+    </div>
+</div>
+
+<script>
+function normalize(v) {
+    return v.trim().toLowerCase();
+}
+
+function check() {
+    const a = normalize(document.getElementById("f1").value);
+    const b = normalize(document.getElementById("f2").value);
+
+    const answers = ["рогов", "елисеева"];
+
+    let arr = [a, b];
+
+    // проверяем, что массив содержит оба ответа
+    const ok =
+        answers.every(ans => arr.includes(ans));
+
+    const status = document.getElementById("status");
+    const hint = document.getElementById("hint");
+
+    if (ok) {
+        status.textContent = "✔ Доступ открыт.";
+        status.className = "status ok";
+        hint.style.display = "block";
+    } else {
+        status.textContent = "✖ Проверьте ввод.";
+        status.className = "status no";
+        hint.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
